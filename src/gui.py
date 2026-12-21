@@ -109,7 +109,7 @@ class StudentTrackerApp:
 
         ttk.Label(
             form_frame,
-            text="Tích hợp API (Đa luồng – không đơ UI):",
+            text="Tích hợp API:",
             style="Subtitle.TLabel",
         ).grid(row=len(fields) + 2, column=0, columnspan=2, sticky=tk.W, pady=(0, 6))
 

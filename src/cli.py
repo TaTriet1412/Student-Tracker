@@ -181,7 +181,15 @@ def delete_student_cli(manager: StudentManager) -> None:
 
 def import_from_api_cli(manager: StudentManager) -> None:
     # Import sample students from the external REST API
-    print("Pending")
+    count = prompt_positive_int("Nhập số lượng học sinh mẫu muốn tải từ API (1-10)")
+    count = min(count, 10)
+    session = prompt_non_empty("Lưu vào buổi học", default="Buổi API")
+    print("Đang tải dữ liệu từ API...")
+    try:
+        imported = manager.import_from_api(limit=count, session=session)
+        display_students(imported, title=f"ĐÃ NHẬP {len(imported)} HỌC SINH TỪ API")
+    except RuntimeError as exc:
+        print(f"Lỗi: {exc}")
 
 
 def show_statistics_cli(manager: StudentManager) -> None:

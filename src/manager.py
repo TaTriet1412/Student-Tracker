@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Callable, Dict, List, Optional
 
-# from src.api_service import fetch_sample_students_from_api
+from src.api_service import fetch_sample_students_from_api
 from src.database import StudentRepository
 from src.models import Student
 
@@ -108,3 +108,17 @@ class StudentManager:
             "yeu": counts["Yếu"],
             "class_average": class_avg,
         }
+
+    def import_from_api(
+        self,
+        limit: int = 5,
+        session: str = "Buổi API",
+        fetcher: Callable[..., List[Student]] = fetch_sample_students_from_api,
+    ) -> List[Student]:
+        # Fetch sample students from API and save them into SQLite
+        fetched = fetcher(limit=limit, session=session)
+        saved: List[Student] = []
+        for student in fetched:
+            saved.append(self.repository.add(student))
+        return saved
+

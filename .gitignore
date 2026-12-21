@@ -1,6 +1,26 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
 # Local SQLite database
 data/
 *.db
 *.sqlite3
-# Python bytecode & caches
-__pycache__/
+
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

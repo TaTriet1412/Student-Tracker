@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Callable, Dict, List, Optional
 
-from src.api_service import fetch_sample_students_from_api
+# from src.api_service import fetch_sample_students_from_api
 from src.database import StudentRepository
 from src.models import Student
 
@@ -108,4 +108,3 @@ class StudentManager:
             "yeu": counts["Yếu"],
             "class_average": class_avg,
         }
-
